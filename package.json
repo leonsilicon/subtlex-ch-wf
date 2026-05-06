@@ -1,0 +1,66 @@
+{
+  "name": "subtlex-ch-wf",
+  "version": "0.0.0",
+  "description": "Typed JSON package of the SUBTLEX-CH-WF Chinese word frequency dataset.",
+  "keywords": [
+    "chinese",
+    "corpus",
+    "dataset",
+    "frequency",
+    "linguistics",
+    "nlp",
+    "subtlex",
+    "zh"
+  ],
+  "homepage": "https://github.com/leonsilicon/subtlex-ch-wf#readme",
+  "bugs": {
+    "url": "https://github.com/leonsilicon/subtlex-ch-wf/issues"
+  },
+  "license": "MIT",
+  "author": "leonsilicon",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/leonsilicon/subtlex-ch-wf.git"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "SUBTLEX-CH-WF.json",
+    "README.md"
+  ],
+  "type": "module",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js",
+      "default": "./index.js"
+    },
+    "./SUBTLEX-CH-WF.json": "./SUBTLEX-CH-WF.json",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vp pack",
+    "dev": "vp pack --watch",
+    "test": "vp test",
+    "check": "vp check",
+    "convert:data": "bun scripts/convert-subtlex-ch-wf.ts",
+    "prepack": "bun run convert:data",
+    "prepublishOnly": "bun run convert:data"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "@typescript/native-preview": "7.0.0-dev.20260328.1",
+    "bumpp": "^11.0.1",
+    "typescript": "^6.0.2",
+    "vite-plus": "^0.1.14"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@latest",
+    "vitest": "npm:@voidzero-dev/vite-plus-test@latest"
+  },
+  "packageManager": "bun@1.3.13"
+}
